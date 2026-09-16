@@ -542,7 +542,8 @@ body.inner .hdr{min-height:86px;padding-block:14px}
 /* =========================== HOME — EDITORIAL NOMADE =========================== */
 .home-hero{position:relative;min-height:clamp(680px,100svh,960px);color:var(--cream);overflow:hidden;display:flex;align-items:center;background:var(--frame)}
 .home-hero__image{position:absolute;inset:0}
-.home-hero__image img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.home-hero__image picture{position:absolute;inset:0;display:block}
+.home-hero__image img{width:100%;height:100%;object-fit:cover;object-position:15% center}
 .home-hero__fallback{position:absolute;inset:0;z-index:0}
 .home-hero__motion{position:absolute;inset:0;z-index:1;background:transparent}
 .home-hero__veil{position:absolute;inset:0;background:
@@ -741,7 +742,7 @@ body.inner .hdr{min-height:86px;padding-block:14px}
 }
 @media(max-width:600px){
   .home-hero{min-height:720px;align-items:flex-start}
-  .home-hero__image img{object-position:65% center}
+  .home-hero__image img{object-position:center 30%}
   .home-hero__veil{background:linear-gradient(90deg,rgba(34,22,15,.47) 0%,rgba(34,22,15,.32) 58%,rgba(28,17,11,.1) 100%),linear-gradient(0deg,rgba(24,14,9,.26),transparent 58%)}
   .home-hero__content{padding-top:104px;padding-bottom:112px}
   .home-hero__content h1{font-size:3.35rem;max-width:10ch}
