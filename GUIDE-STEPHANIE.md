@@ -31,3 +31,11 @@ Elle reste visible dans la galerie, prix barré (la preuve que ça part vite �
 
 ---
 *En cas de souci : écrire à Tania 💛*
+
+# Écrire un article du Journal 📝
+
+1. Dans l'admin, cliquer sur **« Mon Journal »** (à gauche), puis **« + Article »**.
+2. **Titre**, **Résumé** (1 à 2 phrases), **Photo de couverture** → « Choisir une image » → « Téléverser une nouvelle ressource » → « Choisir les éléments sélectionnés ».
+3. **Ce que montre la photo** : une courte phrase (pour Google).
+4. **Texte de l'article** : intertitres, gras, listes, liens. Photo dans le texte : bouton **« + »** de la barre d'outils → **Image**.
+5. Pas prêt ? Cocher **Brouillon**. Sinon : **Publier** → **Publier maintenant**. En ligne 1 à 2 minutes plus tard sur `/journal`.
