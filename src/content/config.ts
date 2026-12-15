@@ -20,4 +20,18 @@ const produits = defineCollection({
   }),
 });
 
-export const collections = { produits };
+// Articles du Journal, rédigés par Stéfani depuis /admin (Decap CMS)
+const journal = defineCollection({
+  type: "content",
+  schema: z.object({
+    titre: z.string(),
+    date: z.coerce.date(),
+    resume: z.string().default(""),
+    // Une couverture manquante ne doit jamais casser le build : placeholder à la place.
+    couverture: z.string().optional(),
+    couvertureAlt: z.string().default(""),
+    brouillon: z.boolean().default(false),
+  }),
+});
+
+export const collections = { produits, journal };

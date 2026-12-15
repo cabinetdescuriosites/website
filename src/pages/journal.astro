@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { articlesPublies, dateFr } from '../utils/journal';
+import { photo } from '../utils/photo';
+
+const articles = await articlesPublies();
+const PLACEHOLDER = "/assets/placeholder.svg";
+---
+<Layout
+  title="Le Journal — Cabinet des Curiosités"
+  description="Le Journal du Cabinet des Curiosités : histoires d’objets chinés, conseils pour reconnaître et entretenir les pièces anciennes, coulisses des chines à Lyon."
+  active="journal"
+  inner={true}
+>
+  <section class="inner-intro">
+    <div class="wrap inner-intro__inner">
+      <span class="eyebrow">Le Journal</span>
+      <div class="inner-intro__grid">
+        <h1>Histoires<br /><em>d’objets.</em></h1>
+        <p>Les coulisses des chines, l’histoire des pièces et quelques conseils pour les reconnaître et les entretenir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="journal-list">
+    <div class="wrap">
+      {articles.length ? (
+        <div class="journal-grid">
+          {articles.map((a) => (
+            <a href={`/journal/${a.slug}`} class="jcard">
+              <div class="jcard__media">
+                <img src={photo(a.data.couverture ?? PLACEHOLDER, 800)} alt={a.data.couvertureAlt} loading="lazy" decoding="async" />
+              </div>
+              <time datetime={a.data.date.toISOString()}>{dateFr(a.data.date)}</time>
+              <h2>{a.data.titre}</h2>
+              {a.data.resume && <p>{a.data.resume}</p>}
+              <span class="tlink">Lire l’article</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="journal-empty">Les premières pages du Journal arrivent très bientôt.</p>
+      )}
+    </div>
+  </section>
+</Layout>

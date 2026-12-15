@@ -1399,3 +1399,36 @@ body.inner .hdr{min-height:86px;padding-block:14px}
   .contact-main__grid{grid-template-columns:1fr}
   .contact-motifs__grid{grid-template-columns:1fr}
 }
+
+/* ---------- Le Journal (blog) ---------- */
+.journal-list{padding-block:var(--sp-m)}
+.journal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(36px,4vw,60px) clamp(24px,3vw,44px)}
+.jcard{display:flex;flex-direction:column;gap:.8em;color:var(--ink)}
+.jcard__media{overflow:hidden;background:var(--cream-2);aspect-ratio:4/3;margin-bottom:.6em}
+.jcard__media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.jcard:hover .jcard__media img{transform:scale(1.04)}
+.jcard time{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text)}
+.jcard h2{font-size:var(--fs-h3);line-height:1.2}
+.jcard p{color:var(--muted);font-size:.95rem;margin:0}
+.jcard .tlink{align-self:flex-start;margin-top:.4em}
+.journal-empty{text-align:center;font-family:var(--serif);font-size:1.4rem;color:var(--muted);padding-block:var(--sp-s)}
+
+.article{padding-bottom:var(--sp-m)}
+.article__head{max-width:900px;text-align:center;padding-block:clamp(30px,5vw,70px) clamp(28px,4vw,48px)}
+.article__head .eyebrow{display:block;margin-bottom:1.4em}
+.article__head h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;letter-spacing:-.02em}
+.article__lede{font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.55;color:var(--muted);max-width:46ch;margin:1.2em auto 0}
+.article__cover{max-width:1100px;margin:0 auto}
+.article__cover img{width:100%;max-height:72vh;object-fit:cover;display:block}
+.article__body{max-width:720px;padding-top:clamp(34px,5vw,64px)}
+.prose-journal{font-size:1.06rem;line-height:1.8;color:var(--ink)}
+.prose-journal>*+*{margin-top:1.1em}
+.prose-journal h2{font-size:var(--fs-h3);font-size:clamp(1.7rem,2.6vw,2.2rem);margin-top:1.8em}
+.prose-journal h3{font-size:clamp(1.3rem,2vw,1.55rem);margin-top:1.5em}
+.prose-journal p,.prose-journal ul,.prose-journal ol{margin-bottom:0}
+.prose-journal ul,.prose-journal ol{padding-left:1.3em}
+.prose-journal li+li{margin-top:.35em}
+.prose-journal a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.prose-journal img{width:100%;height:auto;display:block;margin-block:1.6em}
+.prose-journal blockquote{margin:1.6em 0;padding-left:1.2em;border-left:1px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--muted)}
+.article__back{margin-top:clamp(40px,5vw,64px);text-align:center}

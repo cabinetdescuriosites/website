@@ -11,3 +11,14 @@
   from = "/trouvailles/reveil-bayard-vert-amande"
   to = "/trouvailles/reveil-bayard-bleu-ciel"
   status = 301
+
+# Le blog s'appelle « Le Journal » : /blog y mène aussi
+[[redirects]]
+  from = "/blog"
+  to = "/journal"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/journal/:splat"
+  status = 301

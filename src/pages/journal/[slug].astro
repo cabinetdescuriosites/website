@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articlesPublies, dateFr } from '../../utils/journal';
+import { photo, apercuPartage } from '../../utils/photo';
+
+export async function getStaticPaths() {
+  const articles = await articlesPublies();
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+const d = article.data;
+const PLACEHOLDER = "/assets/placeholder.svg";
+const couverture = d.couverture ?? PLACEHOLDER;
+const texte = (article.body ?? "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[#*_>\[\]()-]/g, "").trim().replace(/\s+/g, " ");
+const description = d.resume || `${texte.slice(0, 150)}${texte.length > 150 ? "…" : ""}`;
+const url = new URL(`/journal/${article.slug}`, Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: d.titre,
+  description,
+  datePublished: d.date.toISOString(),
+  image: new URL(couverture, Astro.site).href,
+  url,
+  mainEntityOfPage: url,
+  author: { "@type": "Person", name: "Stéfani Lacroix" },
+  publisher: { "@type": "Organization", name: "Cabinet des Curiosités", url: "https://cabinetdescuriosites.fr" },
+};
+---
+<Layout title={`${d.titre} — Cabinet des Curiosités`} description={description} image={apercuPartage(couverture)} active="journal" inner={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="wrap"><nav class="breadcrumb"><a href="/">Accueil</a> — <a href="/journal">Le Journal</a> — <span>{d.titre}</span></nav></div>
+
+  <article class="article">
+    <header class="article__head wrap">
+      <span class="eyebrow">Le Journal · <time datetime={d.date.toISOString()}>{dateFr(d.date)}</time></span>
+      <h1>{d.titre}</h1>
+      {d.resume && <p class="article__lede">{d.resume}</p>}
+    </header>
+
+    <figure class="article__cover wrap">
+      <img src={photo(couverture, 1600)} alt={d.couvertureAlt} decoding="async" />
+    </figure>
+
+    <div class="article__body wrap">
+      <div class="prose-journal"><Content /></div>
+      <p class="article__back"><a href="/journal" class="btn">← Tous les articles</a></p>
+    </div>
+  </article>
+</Layout>

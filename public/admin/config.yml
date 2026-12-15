@@ -8,9 +8,9 @@ backend:
   name: git-gateway
   branch: main
   commit_messages:
-    create: "Nouveau produit : {{slug}}"
-    update: "Mise à jour produit : {{slug}}"
-    delete: "Suppression produit : {{slug}}"
+    create: "Ajout ({{collection}}) : {{slug}}"
+    update: "Mise à jour ({{collection}}) : {{slug}}"
+    delete: "Suppression ({{collection}}) : {{slug}}"
     uploadMedia: "Ajout photo : {{path}}"
     deleteMedia: "Suppression photo : {{path}}"
 
@@ -69,3 +69,25 @@ collections:
       - { label: "Époque", name: "epoque", widget: "string", required: false, hint: "Ex. : Milieu XXᵉ siècle" }
       - { label: "Livraison", name: "livraison", widget: "string", default: "Emballage soigné · Frais de port confirmés avant la vente · Retrait à Lyon gratuit" }
       - { label: "Date d'ajout", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}", hint: "Déjà remplie avec la date du jour. Sert à trier : les plus récentes apparaissent en premier." }
+
+  - name: "journal"
+    label: "Mon Journal"
+    label_singular: "Article"
+    description: "Vos articles de blog. « Brouillon » coché : l'article reste invisible sur le site. Il apparaît 1 à 2 minutes après la publication."
+    folder: "src/content/journal"
+    create: true
+    delete: true
+    identifier_field: "titre"
+    slug: "{{slug}}"
+    summary: "{{titre}} — {{date | date('DD/MM/YYYY')}}{{brouillon | ternary(' · brouillon', '')}}"
+    sortable_fields: ["date", "titre"]
+    media_folder: "/public/assets/journal"
+    public_folder: "/assets/journal"
+    fields:
+      - { label: "Titre de l'article", name: "titre", widget: "string", hint: "Ex. : Comment reconnaître une vraie faïence de Gien" }
+      - { label: "Date de publication", name: "date", widget: "datetime", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", default: "{{now}}", hint: "Déjà remplie avec la date du jour. Les articles les plus récents apparaissent en premier." }
+      - { label: "Résumé", name: "resume", widget: "text", hint: "1 à 2 phrases qui donnent envie de lire. Elles s'affichent sur la page Journal et dans Google." }
+      - { label: "Photo de couverture", name: "couverture", widget: "image", hint: "La grande photo en haut de l'article et sur la page Journal. Format paysage de préférence." }
+      - { label: "Ce que montre la photo", name: "couvertureAlt", widget: "string", required: false, hint: "Une courte phrase, pour Google et les personnes malvoyantes. Ex. : Un service à café en faïence posé sur un buffet." }
+      - { label: "Texte de l'article", name: "body", widget: "markdown", hint: "Intertitres, gras, listes, liens… Pour ajouter une photo dans le texte : bouton « + » de la barre d'outils, puis « Image »." }
+      - { label: "Brouillon (ne pas encore publier)", name: "brouillon", widget: "boolean", default: false, required: false }
