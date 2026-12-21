@@ -1,0 +1,36 @@
+---
+// Inscription au « Courrier du Cabinet » (newsletter).
+// Formulaire géré par Netlify Forms : les inscriptions arrivent dans Netlify > Forms > « courrier ».
+// variante "pied" = version compacte du pied de page ; "bandeau" = bloc mis en avant (Journal).
+interface Props { variante?: "pied" | "bandeau" }
+const { variante = "bandeau" } = Astro.props;
+---
+{variante === "bandeau" ? (
+  <section class="courrier">
+    <div class="wrap courrier__inner">
+      <div>
+        <span class="eyebrow">Le Courrier du Cabinet</span>
+        <h2>Les nouvelles trouvailles,<br /><em>avant tout le monde.</em></h2>
+        <p>Une lettre de temps en temps : les pièces qui arrivent en avant-première, l’histoire d’un objet, une coulisse de chine. Jamais de publicité, désinscription en un clic.</p>
+      </div>
+      <form class="courrier__form" name="courrier" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field">
+        <p class="courrier__hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <label class="courrier__label" for="courrier-email-bandeau">Votre adresse e-mail</label>
+        <div class="courrier__row">
+          <input id="courrier-email-bandeau" type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.fr" />
+          <button type="submit" class="btn btn--solid">Je m’inscris</button>
+        </div>
+        <small>En vous inscrivant, vous acceptez de recevoir le Courrier du Cabinet. Voir la <a href="/confidentialite">politique de confidentialité</a>.</small>
+      </form>
+    </div>
+  </section>
+) : (
+  <form class="courrier-pied" name="courrier" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field">
+    <p class="courrier__hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+    <label for="courrier-email-pied">Le Courrier du Cabinet : les nouveautés en avant-première</label>
+    <div class="courrier-pied__row">
+      <input id="courrier-email-pied" type="email" name="email" required autocomplete="email" placeholder="Votre e-mail" />
+      <button type="submit" aria-label="S’inscrire au Courrier du Cabinet">OK</button>
+    </div>
+  </form>
+)}
