@@ -1,0 +1,49 @@
+---
+import { mondialRelay, colissimo } from '../data/frais-de-port';
+const grilles = [mondialRelay, colissimo];
+---
+<section class="ship" id="frais-de-port">
+  <span class="eyebrow">Livraison</span>
+  <h2>Frais de port</h2>
+  <p class="ship__intro">
+    Le poids pris en compte est celui du colis emballé. Le <strong>retrait à Lyon 1<sup>er</sup></strong>, sur rendez-vous, reste gratuit.
+  </p>
+  <div class="ship__grids">
+    {grilles.map((g) => (
+      <div class="ship__grid">
+        <h3>{g.nom}</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Poids</th><th scope="col">Point relais</th><th scope="col">Domicile</th></tr>
+          </thead>
+          <tbody>
+            {g.lignes.map((l) => (
+              <tr><th scope="row">{l.poids}</th><td>{l.relais}</td><td>{l.domicile}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <small>{"delai" in g && g.delai ? `Délai indicatif : ${g.delai} · ` : ""}{g.source}</small>
+      </div>
+    ))}
+  </div>
+  <p class="ship__note">
+    Un supplément peut s’appliquer selon la fragilité de la pièce ou le délai souhaité (envoi express, envoi à l’étranger, objet fragile ou encombrant). Il est toujours <strong>proposé sur consultation et accepté par vous avant l’envoi</strong>.
+  </p>
+</section>
+
+<style>
+  .ship{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+  .ship .eyebrow{display:block;margin-bottom:.8em}
+  .ship h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.8rem);margin:0 0 .4em}
+  .ship__intro,.ship__note{max-width:62ch;color:var(--muted)}
+  .ship__grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,48px);margin:2em 0}
+  .ship h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 .6em}
+  .ship table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .ship th,.ship td{padding:.7em .4em;border-bottom:1px solid var(--line);text-align:left}
+  .ship thead th{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .ship tbody th{font-weight:400}
+  .ship td{text-align:right;font-variant-numeric:tabular-nums}
+  .ship thead th:not(:first-child){text-align:right}
+  .ship small{display:block;margin-top:.8em;color:var(--muted);font-size:.78rem}
+  .ship__note{border-left:2px solid var(--gold);padding-left:1em}
+</style>

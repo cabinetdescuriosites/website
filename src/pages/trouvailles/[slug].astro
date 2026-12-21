@@ -57,7 +57,7 @@ const metaDescription = `${(produit.body ?? "").trim().replace(/\s+/g, " ").slic
           {d.etat && <div><dt>État</dt><dd>{d.etat}</dd></div>}
           {d.dimensions && <div><dt>Dimensions</dt><dd>{d.dimensions}</dd></div>}
           {d.epoque && <div><dt>Époque</dt><dd>{d.epoque}</dd></div>}
-          <div><dt>Livraison</dt><dd>{d.livraison}</dd></div>
+          <div><dt>Livraison</dt><dd>{d.livraison}<br /><a href="/faq#frais-de-port" class="specs__link">Voir les frais de port</a></dd></div>
         </dl>
         <div class="buybox">
           <a href={whatsappUrl} class="btn btn--solid" target="_blank" rel="noopener noreferrer">Plus d’informations sur WhatsApp</a>

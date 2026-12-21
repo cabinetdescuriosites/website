@@ -72,7 +72,7 @@ collections:
       - { label: "État", name: "etat", widget: "string", required: false, hint: "Ex. : Très bon état, légère usure d'usage." }
       - { label: "Dimensions", name: "dimensions", widget: "string", required: false, hint: "Ex. : H. 24 cm × Ø 14 cm" }
       - { label: "Époque", name: "epoque", widget: "string", required: false, hint: "Ex. : Milieu XXᵉ siècle" }
-      - { label: "Livraison", name: "livraison", widget: "string", default: "Emballage soigné · Frais de port confirmés avant la vente · Retrait à Lyon gratuit" }
+      - { label: "Livraison", name: "livraison", widget: "string", default: "Emballage soigné · Envoi Mondial Relay ou Colissimo, dès 4,15 € · Retrait à Lyon gratuit" }
       - { label: "Date d'ajout", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}", hint: "Déjà remplie avec la date du jour. Sert à trier : les plus récentes apparaissent en premier." }
 
   - name: "journal"
