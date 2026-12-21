@@ -1,13 +1,14 @@
 ---
 // Les huit dernières publications de la grille @cabinet.curiosites.lyon (mises à jour à la main :
 // déposer les carrés dans public/assets/insta/ et reporter ici le lien de chaque publication).
+// Une case peut aussi mener à une pièce du site : mettre `url` (et `label`) à la place de `lien`.
 const compte = "https://www.instagram.com/cabinet.curiosites.lyon/";
 const posts = [
   { img: "post-1.webp", lien: "p/CghhiDVrhWn" },
   { img: "post-2.webp", lien: "p/CYG9wbVIuhg" },
   { img: "post-3.webp", lien: "p/Cgj3HnpKU1W" },
   { img: "post-4.webp", lien: "p/CYW5d8WqO2E" },
-  { img: "post-5.webp", lien: "reel/CqFQy9jrTbz" },
+  { img: "post-5.webp", url: "/trouvailles/suspension-pointe-diamant", label: "Voir la suspension Pointe de diamant" },
   { img: "post-6.webp", lien: "p/CpsWbTlID9e" },
   { img: "post-7.webp", lien: "p/Cgj_zs0IQA-" },
   { img: "post-8.webp", lien: "p/CYmxfnarMN2" },
@@ -21,7 +22,7 @@ const posts = [
     </div>
     <div class="insta__row reveal">
       {posts.map((p) => (
-        <a class="c" href={`${compte}${p.lien}/`} aria-label="Voir la publication sur Instagram" target="_blank" rel="noopener noreferrer"><img src={`/assets/insta/${p.img}`} alt="" loading="lazy" width="640" height="640" /></a>
+        <a class="c" href={p.url ?? `${compte}${p.lien}/`} aria-label={p.label ?? "Voir la publication sur Instagram"} target={p.url ? undefined : "_blank"} rel={p.url ? undefined : "noopener noreferrer"}><img src={`/assets/insta/${p.img}`} alt="" loading="lazy" width="640" height="640" /></a>
       ))}
     </div>
     <a class="insta__cta reveal" href={compte} target="_blank" rel="noopener noreferrer">
