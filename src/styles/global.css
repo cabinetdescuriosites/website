@@ -1432,3 +1432,4 @@ body.inner .hdr{min-height:86px;padding-block:14px}
 .prose-journal img{width:100%;height:auto;display:block;margin-block:1.6em}
 .prose-journal blockquote{margin:1.6em 0;padding-left:1.2em;border-left:1px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--muted)}
 .article__back{margin-top:clamp(40px,5vw,64px);text-align:center}
+.specs__link{font-size:.82rem;color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
