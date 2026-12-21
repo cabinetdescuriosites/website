@@ -15,7 +15,11 @@ const badgeMod = { "Réservé": "r", "Vendu": "v" };
 const parDate = (await getCollection("produits"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const nouveautes = new Set(parDate.slice(0, 6).map((p) => p.slug));
-const produits = varier(parDate);
+// Les pièces vendues restent visibles (preuve que ça part !) mais passent en fin de liste.
+const vendus = parDate.filter((p) => p.data.statut === "Vendu");
+const produits = [...varier(parDate.filter((p) => p.data.statut !== "Vendu")), ...vendus];
+const disponibles = produits.length - vendus.length;
+const filtres = vendus.length ? [...filters, { k: "vendus", l: "Déjà adoptées" }] : filters;
 const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
 ---
 <Layout
@@ -28,7 +32,7 @@ const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
     <div class="wrap catalog-intro__inner">
       <div class="catalog-intro__top">
         <span class="eyebrow">La collection</span>
-        <small>{produits.length.toString().padStart(2, "0")} trouvailles au total</small>
+        <small>{disponibles.toString().padStart(2, "0")} pièces disponibles{vendus.length > 0 && ` · ${vendus.length} déjà adoptée${vendus.length > 1 ? "s" : ""}`}</small>
       </div>
       <div class="catalog-intro__title">
         <h1>Les Trouvailles</h1>
@@ -40,7 +44,7 @@ const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
   <section class="section" style="padding-top:clamp(56px,7vw,96px)">
     <div class="wrap">
       <div class="filters" aria-label="Filtrer les trouvailles">
-        {filters.map((f, i) => (
+        {filtres.map((f, i) => (
           <button data-filter={f.k} class={i === 0 ? "on" : undefined} aria-pressed={i === 0 ? "true" : "false"}>{f.l}</button>
         ))}
       </div>
@@ -50,7 +54,7 @@ const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
           const photos = p.data.photos.length ? p.data.photos : [cover(p)];
           const multi = photos.length > 1;
           return (
-            <article class={`pcard reveal${multi ? " has-gallery" : ""}`} data-cat={catKey[p.data.categorie]} data-new={nouveautes.has(p.slug) ? "true" : undefined}>
+            <article class={`pcard reveal${multi ? " has-gallery" : ""}`} data-cat={catKey[p.data.categorie]} data-new={nouveautes.has(p.slug) ? "true" : undefined} data-sold={p.data.statut === "Vendu" ? "true" : undefined}>
               <div class="pcard__media" data-card-gallery>
                 <span class={`pcard__badge${badgeMod[p.data.statut] ? ` pcard__badge--${badgeMod[p.data.statut]}` : ""}`}>{p.data.statut}</span>
                 <CardGallery href={href} titre={p.data.titre} photos={photos} />

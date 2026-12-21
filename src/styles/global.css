@@ -1433,3 +1433,11 @@ body.inner .hdr{min-height:86px;padding-block:14px}
 .prose-journal blockquote{margin:1.6em 0;padding-left:1.2em;border-left:1px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--muted)}
 .article__back{margin-top:clamp(40px,5vw,64px);text-align:center}
 .specs__link{font-size:.82rem;color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
+.buybox__sold{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--ink);margin:0}
+.buybox__note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Bouton WhatsApp flottant, visible sur toutes les pages */
+.wa-float{position:fixed;right:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:40;display:inline-flex;align-items:center;gap:9px;padding:12px 18px 12px 14px;border-radius:999px;background:var(--frame);color:var(--cream);font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(36,24,16,.28);transition:transform var(--dur-hover) var(--ease),background var(--dur-hover) var(--ease)}
+.wa-float:hover{background:var(--frame-2);transform:translateY(-2px)}
+.wa-float:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+@media (max-width:640px){.wa-float span{display:none}.wa-float{padding:14px}}
+@media print{.wa-float{display:none}}
