@@ -16,7 +16,11 @@ const badgeMod = { "Réservé": "r", "Vendu": "v" };
 const PLACEHOLDER = "/assets/placeholder.svg";
 const photos = d.photos.length ? d.photos : [PLACEHOLDER];
 const cover = (p) => p.data.photos[0] ?? PLACEHOLDER;
-const whatsappUrl = `https://wa.me/33658721115?text=${encodeURIComponent(`Bonjour Stéfani, je souhaiterais plus d’informations sur « ${d.titre} ».`)}`;
+const wa = (msg: string) => `https://wa.me/33658721115?text=${encodeURIComponent(msg)}`;
+const urlPiece = `https://cabinetdescuriosites.fr/trouvailles/${produit.slug}`;
+const whatsappUrl = wa(`Bonjour Stéfani, « ${d.titre} » (${d.prix} €) me plaît ! Est-elle toujours disponible ? ${urlPiece}`);
+const whatsappReserve = wa(`Bonjour Stéfani, « ${d.titre} » est réservée : pouvez-vous me prévenir si elle se libère ? ${urlPiece}`);
+const whatsappSemblable = wa(`Bonjour Stéfani, j’ai vu que « ${d.titre} » était partie. Pourriez-vous me chiner une pièce semblable ? ${urlPiece}`);
 
 const similaires = all
   .filter((p) => p.slug !== produit.slug && p.data.statut !== "Vendu")
@@ -60,8 +64,23 @@ const metaDescription = `${(produit.body ?? "").trim().replace(/\s+/g, " ").slic
           <div><dt>Livraison</dt><dd>{d.livraison}<br /><a href="/faq#frais-de-port" class="specs__link">Voir les frais de port</a></dd></div>
         </dl>
         <div class="buybox">
-          <a href={whatsappUrl} class="btn btn--solid" target="_blank" rel="noopener noreferrer">Plus d’informations sur WhatsApp</a>
-          <small class="buybox__note">Une question, une photo de détail ou une vidéo ? Réponse rapide et personnelle.</small>
+          {d.statut === "Vendu" ? (
+            <>
+              <p class="buybox__sold">Cette pièce a trouvé sa nouvelle maison.</p>
+              <a href={whatsappSemblable} class="btn btn--solid" target="_blank" rel="noopener noreferrer">Me trouver une pièce semblable</a>
+              <small class="buybox__note">C’est le service Personal Chineur : je poursuis la recherche au fil de mes chines.</small>
+            </>
+          ) : d.statut === "Réservé" ? (
+            <>
+              <a href={whatsappReserve} class="btn btn--solid" target="_blank" rel="noopener noreferrer">Être prévenu(e) si elle se libère</a>
+              <small class="buybox__note">Cette pièce est réservée. Un message sur WhatsApp, et je vous préviens si elle redevient disponible.</small>
+            </>
+          ) : (
+            <>
+              <a href={whatsappUrl} class="btn btn--solid" target="_blank" rel="noopener noreferrer">Cette pièce me plaît · écrire sur WhatsApp</a>
+              <small class="buybox__note">Réservation, photo de détail ou vidéo : réponse rapide et personnelle. Ou par téléphone au <a href="tel:+33658721115">06 58 72 11 15</a>.</small>
+            </>
+          )}
           <div class="reassure"><span>Réponse personnelle</span><span>Pièce unique</span><span>Emballage soigné</span></div>
         </div>
       </div>
