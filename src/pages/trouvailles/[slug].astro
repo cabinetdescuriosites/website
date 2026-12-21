@@ -32,9 +32,40 @@ const similaires = all
 const partageMain = `/assets/partage/${produit.slug}.jpg`;
 const partage = existsSync(`public${partageMain}`) ? partageMain : apercuPartage(photos[0]);
 
-const metaDescription = `${(produit.body ?? "").trim().replace(/\s+/g, " ").slice(0, 140)}${(produit.body ?? "").trim().length > 140 ? "…" : ""} ${d.categorie} · ${d.epoque ?? "pièce ancienne"} · ${d.prix} € · ${d.statut}.`.trim();
+// Description Google : texte de la fiche sans Markdown, coupé proprement à un mot,
+// suivi du prix et des modalités (≈ 160 caractères).
+const texte = (produit.body ?? "").replace(/[*_`#>\[\]]/g, "").replace(/\(\/[^)]*\)/g, "").trim().replace(/\s+/g, " ");
+const suffixe = ` ${d.prix} € · pièce vintage unique, retrait à Lyon ou envoi.`;
+const place = Math.max(60, 158 - suffixe.length);
+// On garde des phrases entières quand elles tiennent, sinon on coupe au dernier mot.
+const phrases = texte.match(/[^.!?]+[.!?]+/g) ?? [texte];
+let extrait = "";
+for (const ph of phrases) { if ((extrait + ph).trim().length > place) break; extrait = (extrait + ph).trim(); }
+if (!extrait) extrait = `${texte.slice(0, place).replace(/\s+\S*$/, "").replace(/[,;:.\s]+$/, "")}…`;
+const metaDescription = `${extrait}${suffixe}`;
+const dispo = { "Disponible": "InStock", "Réservé": "LimitedAvailability", "Vendu": "SoldOut" }[d.statut];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: d.titre,
+  description: texte,
+  image: photos.filter((p) => p !== PLACEHOLDER).map((p) => new URL(p, Astro.site).href),
+  category: d.categorie,
+  url: new URL(`/trouvailles/${produit.slug}`, Astro.site).href,
+  brand: { "@type": "Brand", name: "Cabinet des Curiosités" },
+  offers: {
+    "@type": "Offer",
+    price: d.prix,
+    priceCurrency: "EUR",
+    availability: `https://schema.org/${dispo}`,
+    itemCondition: "https://schema.org/UsedCondition",
+    url: new URL(`/trouvailles/${produit.slug}`, Astro.site).href,
+    seller: { "@type": "Organization", name: "Cabinet des Curiosités" },
+  },
+};
 ---
 <Layout title={`${d.titre} — Cabinet des Curiosités`} description={metaDescription} image={partage} active="trouvailles" inner={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="wrap"><nav class="breadcrumb"><a href="/">Accueil</a> — <a href="/trouvailles">Les Trouvailles</a> — <span>{d.titre}</span></nav></div>
 
   <section class="product-page">
