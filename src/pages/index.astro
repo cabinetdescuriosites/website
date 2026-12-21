@@ -12,13 +12,29 @@ const produits = varier(
     .slice(0, 10)
 ).slice(0, 6);
 const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Store",
+  name: "Cabinet des Curiosités",
+  description: "Brocante en ligne à Lyon : objets vintage et anciens des années 1920 à 1980, pièces uniques chinées une à une.",
+  url: "https://cabinetdescuriosites.fr",
+  image: "https://cabinetdescuriosites.fr/assets/partage-cabinet.jpg",
+  telephone: "+33658721115",
+  email: "contact@cabinetdescuriosites.com",
+  priceRange: "€",
+  address: { "@type": "PostalAddress", streetAddress: "16 rue de l’Arbre Sec", postalCode: "69001", addressLocality: "Lyon", addressCountry: "FR" },
+  areaServed: "France",
+  founder: { "@type": "Person", name: "Stéfani Lacroix" },
+  sameAs: ["https://www.instagram.com/cabinet.curiosites.lyon/"],
+};
 ---
 <Layout
-  title="Cabinet des Curiosités — L'objet rare mérite un regard juste"
-  description="Brocante en ligne de pièces uniques des années 1920 à 1980 : objets chinés, sélectionnés et préparés avec exigence à Lyon. Retrait sur rendez-vous ou envoi soigné."
+  title="Brocante en ligne à Lyon, objets vintage — Cabinet des Curiosités"
+  description="Brocante en ligne à Lyon : objets vintage et anciens des années 1920 à 1980, pièces uniques chinées une à une. Retrait à Lyon 1er ou envoi soigné en France."
   active="home"
 >
 
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- HERO — BANNIÈRE ÉDITORIALE -->
   <section class="home-hero">
     <div class="home-hero__image">
@@ -31,7 +47,7 @@ const cover = (p) => p.data.photos[0] ?? "/assets/placeholder.svg";
     <div class="home-hero__content reveal">
       <span class="eyebrow">Objets chinés · Pièces uniques · Lyon</span>
       <h1>L’objet rare mérite un regard juste.</h1>
-      <p>Brocante en ligne de pièces uniques des années 1920 à 1980, sélectionnées une à une et préparées avec exigence.</p>
+      <p>Brocante en ligne de pièces uniques des années 1920 à 1980, chinées à Lyon, sélectionnées une à une et préparées avec exigence.</p>
       <div class="home-hero__actions">
         <a href="/trouvailles" class="btn btn--light">Découvrir la collection</a>
         <a href="#manifeste" class="home-hero__link">L’esprit du Cabinet</a>

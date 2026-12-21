@@ -4,14 +4,14 @@
 // Une case peut aussi mener à une pièce du site : mettre `url` (et `label`) à la place de `lien`.
 const compte = "https://www.instagram.com/cabinet.curiosites.lyon/";
 const posts = [
-  { img: "post-1.webp", lien: "p/CghhiDVrhWn" },
-  { img: "post-2.webp", lien: "p/CYG9wbVIuhg" },
-  { img: "post-3.webp", lien: "p/Cgj3HnpKU1W" },
-  { img: "post-4.webp", lien: "p/CYW5d8WqO2E" },
-  { img: "post-5.webp", url: "/trouvailles/suspension-pointe-diamant", label: "Voir la suspension Pointe de diamant" },
-  { img: "post-6.webp", lien: "p/CpsWbTlID9e" },
-  { img: "post-7.webp", lien: "p/Cgj_zs0IQA-" },
-  { img: "post-8.webp", lien: "p/CYmxfnarMN2" },
+  { img: "post-1.webp", alt: "Fauteuil vintage en velours vert et table à pied tulipe", lien: "p/CghhiDVrhWn" },
+  { img: "post-2.webp", alt: "Dames-jeannes en verre vert et bouquet de blé séché", lien: "p/CYG9wbVIuhg" },
+  { img: "post-3.webp", alt: "Ventilateur vintage publicitaire jaune et bleu", lien: "p/Cgj3HnpKU1W" },
+  { img: "post-4.webp", alt: "Oiseau en céramique irisée sur un socle fleuri", lien: "p/CYW5d8WqO2E" },
+  { img: "post-5.webp", alt: "Suspension Pointe de diamant en verre moulé", url: "/trouvailles/suspension-pointe-diamant", label: "Voir la suspension Pointe de diamant" },
+  { img: "post-6.webp", alt: "Collection de dames-jeannes anciennes en verre", lien: "p/CpsWbTlID9e" },
+  { img: "post-7.webp", alt: "Commode vintage, miroir doré et objets chinés", lien: "p/Cgj_zs0IQA-" },
+  { img: "post-8.webp", alt: "Paire d’haltères anciens en bois sur un set en jonc", lien: "p/CYmxfnarMN2" },
 ];
 ---
 <section class="insta">
@@ -22,7 +22,7 @@ const posts = [
     </div>
     <div class="insta__row reveal">
       {posts.map((p) => (
-        <a class="c" href={p.url ?? `${compte}${p.lien}/`} aria-label={p.label ?? "Voir la publication sur Instagram"} target={p.url ? undefined : "_blank"} rel={p.url ? undefined : "noopener noreferrer"}><img src={`/assets/insta/${p.img}`} alt="" loading="lazy" width="640" height="640" /></a>
+        <a class="c" href={p.url ?? `${compte}${p.lien}/`} aria-label={p.label ?? "Voir la publication sur Instagram"} target={p.url ? undefined : "_blank"} rel={p.url ? undefined : "noopener noreferrer"}><img src={`/assets/insta/${p.img}`} alt={p.alt} loading="lazy" width="640" height="640" /></a>
       ))}
     </div>
     <a class="insta__cta reveal" href={compte} target="_blank" rel="noopener noreferrer">
