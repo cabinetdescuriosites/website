@@ -2,7 +2,7 @@
 titre: "Assiettes illustrées des Fables de La Fontaine"
 prix: 38
 categorie: "Arts de la table"
-statut: "Disponible"
+statut: "Vendu"
 photos:
   - "/assets/produits/assiettes-fables-la-fontaine-1.webp"
   - "/assets/produits/assiettes-fables-la-fontaine-2.webp"
